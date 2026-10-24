@@ -10,7 +10,7 @@ db = SQLAlchemy()
 login_manager = LoginManager()
 
 def create_app():
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder="../", static_folder="../app")
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-change-this-secret")
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
         "DATABASE_URL", "sqlite:///finance.db"
